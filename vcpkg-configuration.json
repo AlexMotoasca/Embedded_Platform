@@ -1,0 +1,13 @@
+{
+	"registries": [
+		{
+			"name": "arm",
+			"kind": "artifact",
+			"location": "https://artifacts.tools.arm.com/vcpkg-registry"
+		}
+	],
+	"requires": {
+		"arm:compilers/arm/arm-none-eabi-gcc": "12.3.1",
+		"arm:compilers/arm/armclang": "6.20.0"
+	}
+}
