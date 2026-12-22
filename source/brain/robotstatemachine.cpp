@@ -149,15 +149,6 @@ namespace brain{
         {
             if(uint8_globalsV_value_of_kl == 30)
             {
-                // if(!m_speedingControl.inRange(l_speed)){ // Check the received reference speed is within range
-                //     sprintf(b,"The reference speed command is too high/low");
-                //     return;
-                // }
-
-                // m_state = 1;
-
-                // m_speed = l_speed;
-
                 m_state = 1;
                 m_speed = m_speedingControl.inRange(l_speed);
 
@@ -189,15 +180,6 @@ namespace brain{
         {
             if(uint8_globalsV_value_of_kl == 30)
             {
-                // if( !m_steeringControl.inRange(l_angle)){ // Check the received steering angle
-                //     sprintf(b,"The steering angle command is too high/low");
-                //     return;
-                // }
-
-                // m_state = 2;
-
-                // m_steering = l_angle;
-
                 m_state = 2;
                 m_steering = m_steeringControl.inRange(l_angle);
             }
@@ -225,15 +207,6 @@ namespace brain{
         uint32_t l_res = sscanf(a,"%d",&l_angle);
         if(1 == l_res)
         {
-            // if(!m_steeringControl.inRange(l_angle)){
-            //     sprintf(b,"The steering angle command is too high/low");
-            //     return;
-            // }
-            
-            // m_state = 3;
-
-            // m_steering = l_angle;
-            
             m_state = 3;
             m_steering = m_steeringControl.inRange(l_angle);
 

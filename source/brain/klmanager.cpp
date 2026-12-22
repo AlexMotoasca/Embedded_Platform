@@ -32,7 +32,6 @@
 
 #define _25_chars 25
 
-// TODO: Add your code here
 namespace brain
 {
    /**
@@ -87,7 +86,6 @@ namespace brain
                     ThisThread::sleep_for(chrono::milliseconds(50));
                     m_baterry.serialCallbackTOTALVcommand("0", response);
                     ThisThread::sleep_for(chrono::milliseconds(50));
-                    // m_robotStateMachine.serialCallbackVCDcommand("0;0;2", response);
                     m_robotStateMachine.serialCallbackBRAKEcommand("0", response);
                     ThisThread::sleep_for(chrono::milliseconds(50));
                     m_resourceM.serialCallbackRESMONCommand("0", response);

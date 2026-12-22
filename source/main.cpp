@@ -77,6 +77,9 @@ brain::CBatterymanager g_batteryManager(dummy_value);
 
 /* USER NEW COMPONENT BEGIN */
 
+// Centre shaft encoder on D7 (sensor A) and D8 (sensor B), reported every 25 ms (40 Hz)
+periodics::CEncoder g_encoder(g_baseTick * 25, g_rpi);
+
 /* USER NEW COMPONENT END */
 
 // Map for redirecting messages with the key and the callback functions. If the message key equals to one of the enumerated keys, than it will be applied the paired callback function.
@@ -111,6 +114,7 @@ utils::CTask* g_taskList[] = {
     &g_resourceMonitor,
     &g_alerts,
     // USER NEW PERIODICS BEGIN
+    &g_encoder,
     
     // USER NEW PERIODICS END
 }; 
@@ -125,11 +129,6 @@ utils::CTaskManager g_taskManager(g_taskList, sizeof(g_taskList)/sizeof(utils::C
  */
 uint8_t setup()
 {
-    // g_rpi.format(
-    //     /* bits */ 8,
-    //     /* parity */ SerialBase::None,
-    //     /* stop bit */ 1
-    // );
     g_rpi.write("\r\n\r\n", 4);
     g_rpi.write("#################\r\n", 19);
     g_rpi.write("#               #\r\n", 19);

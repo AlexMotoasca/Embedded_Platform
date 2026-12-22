@@ -31,8 +31,6 @@
 #ifndef BATTERYMANAGER_HPP
 #define BATTERYMANAGER_HPP
 
-// TODO: Add your code here
-
 #include <mbed.h>
 #include <brain/globalsv.hpp>
 

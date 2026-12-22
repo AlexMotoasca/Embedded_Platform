@@ -36,6 +36,8 @@
 #include <periodics/alerts.hpp>
 /* Header file for the blinker functionality */
 #include <periodics/blinker.hpp>
+/* Header file for the centre shaft encoder functionality */
+#include <periodics/encoder.hpp>
 /* Header file for the IMU functionality */
 #include <periodics/imu.hpp>
 /* Header file for the instant consumption measurement functionality */

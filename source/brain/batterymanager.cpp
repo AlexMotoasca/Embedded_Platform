@@ -30,7 +30,6 @@
 
 #include "brain/batterymanager.hpp"
 
-// TODO: Add your code here
 namespace brain
 {
    /**

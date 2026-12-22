@@ -1,8 +1,6 @@
 #ifndef RESOURCEMONITOR_HPP
 #define RESOURCEMONITOR_HPP
 
-// TODO: Add your code here
-
 #include <mbed.h>
 #include <utils/task.hpp>
 #include "mbed_stats.h"

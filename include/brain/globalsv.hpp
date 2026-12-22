@@ -36,8 +36,6 @@
 #include <algorithm>
 #include <cstdint>
 
-// TODO: Add your code here
-
 extern uint64_t uint64_globalsV_instant_mAmpsH;
 
 extern uint32_t uint32_globalsV_consumption_Total_mAmpsH;

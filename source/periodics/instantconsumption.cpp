@@ -117,7 +117,6 @@ namespace periodics{
     {
         uint16_t pin_value = m_pin.read_u16();
 
-        // char buffer[_24_chars];
 
         uint64_globalsV_instant_mAmpsH = pin_value * scaleFactor; // Scale for fix-point arithmetic
 

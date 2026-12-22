@@ -1,7 +1,6 @@
 #ifndef ALERTS_HPP
 #define ALERTS_HPP
 
-// TODO: Add your code here
 #include <mbed.h>
 #include <chrono>
 #include <utils/task.hpp>

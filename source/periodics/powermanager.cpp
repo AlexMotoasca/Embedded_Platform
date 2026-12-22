@@ -42,7 +42,6 @@
 #define counter_target 250
 #define counter_shutdown 15
 
-// TODO: Add your code here
 namespace periodics
 {
    /**

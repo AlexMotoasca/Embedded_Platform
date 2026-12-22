@@ -78,8 +78,6 @@ namespace drivers
         private:
             /* Rx callback actions */
             void serialRxCallback();
-            /* Tx callback actions */
-            void serialTxCallback();
             /* Run method */
             virtual void _run();
 
@@ -87,8 +85,6 @@ namespace drivers
             UnbufferedSerial& m_serialPort;
             /** @brief Rx buffer */
             utils::CQueue<char,255> m_RxBuffer;
-            /** @brief Tx buffer */
-            utils::CQueue<char,255> m_TxBuffer;
             /** @brief Data buffer */
             array<char,256> m_parseBuffer;
             /** @brief Parse iterator */

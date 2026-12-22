@@ -45,13 +45,11 @@ namespace drivers{
         :utils::CTask(std::chrono::milliseconds(0))
         , m_serialPort(f_serialPort)
         , m_RxBuffer()
-        , m_TxBuffer()
         , m_parseBuffer()
         , m_parseIt(m_parseBuffer.begin())
         , m_serialSubscriberMap(f_serialSubscriberMap) 
         {
             m_serialPort.attach(mbed::callback(this,&CSerialMonitor::serialRxCallback), SerialBase::RxIrq); 
-            // m_serialPort.attach(mbed::callback(this,&CSerialMonitor::serialTxCallback), SerialBase::TxIrq);
         }
 
     /** @brief  CSerialMonitor class destructor
@@ -70,20 +68,6 @@ namespace drivers{
             char buf;
             m_serialPort.read(&buf, 1);
             m_RxBuffer.push(buf);
-        }
-        __enable_irq();
-        return;
-    }
-
-    /** @brief  Tx callback actions
-     *  
-     */
-    void CSerialMonitor::serialTxCallback()
-    {
-        __disable_irq();
-        while ((m_serialPort.writeable()) && (!m_TxBuffer.isEmpty())) {
-            // m_serialPort.write(m_TxBuffer.pop(), 1);
-            m_serialPort.write("a", 1);
         }
         __enable_irq();
         return;
@@ -117,11 +101,6 @@ namespace drivers{
                         char l_msgID[64];
                         char l_msg[64];
 
-                        // uint32_t res = sscanf(m_parseBuffer.data(),"#%s:%s;;",l_msgID,l_msg); //Parse the message to key and content
-
-                        //The first %[^:] sets reading until the : character is encountered and the second %[^;] until the ;; is encountered.
-                        // uint32_t res = sscanf(m_parseBuffer.data(), "#%[^:]:%[^;];;", l_msgID, l_msg);
-
                         uint32_t res = sscanf(m_parseBuffer.data(), "#%[^:]:%[^\r\n]", l_msgID, l_msg);
 
                         if (res == 2) // Check the parsing
@@ -139,7 +118,6 @@ namespace drivers{
                                     m_serialPort.write(formattedResp,strlen(formattedResp)); // Create the response message
                                 }
                                 
-                                // m_serialPort.write("@%s:%s\r\n",l_msgID,l_resp); // Create the response message
                             }
                         }
                         m_parseIt = m_parseBuffer.begin(); //Go to begining of parse buffer.

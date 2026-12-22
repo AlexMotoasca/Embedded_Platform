@@ -31,7 +31,6 @@
 #ifndef POWERMANAGER_HPP
 #define POWERMANAGER_HPP
 
-// TODO: Add your code here
 #include <mbed.h>
 /* Header file for the task manager library, which  applies periodically the fun function of it's children*/
 #include <utils/task.hpp>

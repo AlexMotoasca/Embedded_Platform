@@ -31,8 +31,6 @@
 #ifndef KLMANAGER_HPP
 #define KLMANAGER_HPP
 
-// TODO: Add your code here
-
 /* The mbed library */
 #include <mbed.h>
 #include <periodics/alerts.hpp>

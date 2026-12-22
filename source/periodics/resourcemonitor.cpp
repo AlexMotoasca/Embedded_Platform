@@ -3,7 +3,6 @@
 #define _50_chars 50
 #define max_percent_int 10000 // 100.00%
 
-// TODO: Add your code here
 namespace periodics
 {
    /**
